@@ -1,0 +1,17 @@
+name: Build APK
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Télécharger le code
+        uses: actions/checkout@v4
+
+      - name: Compiler APK
+        uses: ArtemSBulgakov/buildozer-action@v1
+        with:
+          workdir: .
